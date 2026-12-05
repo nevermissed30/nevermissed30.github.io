@@ -16,7 +16,7 @@ export const ph = (value, note = 'Placeholder: replace before launch') =>
 export const site = {
   name: 'NeverMissed',
   tagline: 'Every call answered. Every lead captured. Every hour of the day.',
-  url: 'https://nevermissed.github.io/',
+  url: 'https://nevermissed30.github.io/',
   // [PLACEHOLDER] 555-01xx numbers are reserved fictional numbers.
   phone: { display: '(555) 010-0123', tel: '+15550100123' },
   demoPhone: { display: '(555) 010-0199', tel: '+15550100199' },

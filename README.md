@@ -1,6 +1,6 @@
 # NeverMissed: marketing site
 
-AI receptionist agency site. Static HTML/CSS/JS with no runtime dependencies, served by GitHub Pages at https://nevermissed.github.io/.
+AI receptionist agency site. Static HTML/CSS/JS with no runtime dependencies, served by GitHub Pages at https://nevermissed30.github.io/.
 
 > Every call answered. Every lead captured. Every hour of the day.
 
