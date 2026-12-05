@@ -31,7 +31,7 @@ export const site = {
   // Paste your PUBLIC key (Vapi dashboard; never the private key) and the
   // assistant's ID. Leave either empty and the buttons simply dial demoPhone.
   vapi: {
-    publicKey: 'f9a51b14-7da2-4c31-9263-6e6a99fcba1a',
+    publicKey: '2c8d7243-d195-48d3-bcf5-cd6fd15ad684',
     assistantId: 'a2ebc66f-67a3-4c50-b4f7-59a744d3aa5a',
   },
   // Leave empty and the form shows a success state without sending data.
