@@ -31,6 +31,24 @@
 <link rel="stylesheet" href="../../assets/css/tokens.css">
 <link rel="stylesheet" href="../../assets/css/main.css">
 <script>
+  // Same composition on every computer (as on koduahkk.github.io): lay the page out at a
+  // 1600px design width and scale it to the window. If the window is short (browser bars,
+  // small laptops), scale down a little more so the whole hero, with the logo row, fits
+  // the first screen. Tablets and phones (under 1180px) keep their responsive layouts.
+  (function () {
+    var DESIGN = 1600, MIN = 1180, HERO_H = 790, root = document.documentElement;
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight, z = 1;
+      if (w >= MIN) {
+        z = w / DESIGN;
+        if (h / z < HERO_H) z = Math.max(h / HERO_H, z * 0.8);
+      }
+      root.style.zoom = z === 1 ? '' : z.toFixed(4);
+      root.style.setProperty('--screen-h', (h / z).toFixed(1) + 'px');
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
   document.documentElement.classList.add('js');
   // Every page load (including a refresh, also inside embedded previews) starts
   // at the top. Exception: a link to a #section on a fresh visit still jumps there.

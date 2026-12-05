@@ -923,3 +923,18 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; }
 .voice__alt a { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
 body.voice-open .nudge { display: none; }
 @media (max-width: 899px) { body.voice-open .mobilebar { transform: translateY(110%); } }
+
+
+/* =========================================================
+   DESKTOP HERO: exactly one screen tall, logo row on the first screen
+   (--screen-h = window height in design units, set in the page head)
+   ========================================================= */
+@media (min-width: 1180px) {
+  .hero { min-height: var(--screen-h, 100svh); padding: calc(76px + 28px) 0 28px; justify-content: space-between; }
+  .hero__grid { flex: 1; }
+  .hero__sub { margin-top: var(--s-5); }
+  .hero__ctas { margin-top: var(--s-5); }
+  .callcard__log { height: 196px; }
+  .trust { margin-top: 28px; padding-top: 22px; }
+  .final--page { min-height: var(--screen-h, 100svh); }
+}

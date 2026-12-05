@@ -93,3 +93,18 @@
   --z-bar: 40;
   --z-nudge: 45;
 }
+
+/* Desktop (1180px+) is laid out at a fixed 1600px design width and scaled to the window
+   (see the script in the page head), so fluid sizes are pinned to their design values here. */
+@media (min-width: 1180px) {
+  :root {
+    --fs-hero: 5.75rem;
+    --fs-mega: 10rem;
+    --fs-h2: 4.75rem;
+    --fs-h3: 1.7rem;
+    --fs-stat: 7rem;
+    --fs-lead: 1.3rem;
+    --section-y: 8rem;
+    --gutter: 2.5rem;
+  }
+}
