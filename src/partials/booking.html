@@ -1,6 +1,8 @@
 <!-- Demo booking: step 1 qualifies (short form), step 2 picks a time -->
 <div class="booking" data-booking data-endpoint="{{site.formEndpoint}}" data-embed="{{site.bookingEmbedUrl}}">
   <form class="form" data-form novalidate aria-labelledby="book-form-title">
+    <!-- Spam trap: hidden from people and screen readers; bots tend to fill it in -->
+    <div class="hp" aria-hidden="true"><label>Company website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <p class="form__step mono"><span>Step 1 of 2</span><span>Takes 30 seconds</span></p>
     <h2 class="form__title" id="book-form-title">Tell us about your business</h2>
     <div class="form__grid">

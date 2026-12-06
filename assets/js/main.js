@@ -706,6 +706,9 @@
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        // Spam trap filled in: pretend it worked, send nothing.
+        const trap = form.querySelector('[name=website]');
+        if (trap && trap.value) { form.hidden = true; done.hidden = false; track('form_spam_blocked'); return; }
         const results = fields.map((i) => check(i));
         if (results.includes(false)) {
           fields[results.indexOf(false)].focus();

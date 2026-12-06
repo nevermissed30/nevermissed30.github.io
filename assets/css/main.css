@@ -767,6 +767,7 @@ html:not(.js) .faq__a { grid-template-rows: 1fr; }
 
 .booking { background: var(--paper); color: var(--ink); border-radius: var(--r-lg); padding: clamp(1.25rem, 1rem + 1.6vw, 2.25rem); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
 .form { display: grid; gap: var(--s-5); }
+.form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form__step { display: flex; justify-content: space-between; font-size: .68rem; color: var(--gray-600); text-transform: uppercase; letter-spacing: .08em; }
 .form__title { font: 700 clamp(1.5rem, 1.2rem + 1vw, 2rem)/1.1 var(--font-display); letter-spacing: var(--tracking-h); }
 .form__grid { display: grid; gap: 14px; }

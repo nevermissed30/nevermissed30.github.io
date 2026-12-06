@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0/eIvYXG9a8aKeZkou59bk/s5RCYaLt7E0vvjcOE4pU=' https://*.daily.co https://*.dailywebrtc.com https://*.dailywebrtc.net 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https://api.vapi.ai https://*.vapi.ai wss://*.vapi.ai https://*.daily.co https://*.dailywebrtc.com https://*.dailywebrtc.net wss://*.daily.co wss://*.dailywebrtc.com wss://*.dailywebrtc.net; worker-src 'self' blob: https://*.daily.co https://*.dailywebrtc.com https://*.dailywebrtc.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NeverMissed | AI Receptionists That Answer Every Call, 24/7</title>
 <meta name="description" content="NeverMissed builds AI receptionists that pick up 24/7, book and reschedule appointments and capture every lead, so your business never loses a customer to voicemail again.">
@@ -1124,6 +1126,8 @@
     <!-- Demo booking: step 1 qualifies (short form), step 2 picks a time -->
 <div class="booking" data-booking data-endpoint="" data-embed="">
   <form class="form" data-form novalidate aria-labelledby="book-form-title">
+    <!-- Spam trap: hidden from people and screen readers; bots tend to fill it in -->
+    <div class="hp" aria-hidden="true"><label>Company website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <p class="form__step mono"><span>Step 1 of 2</span><span>Takes 30 seconds</span></p>
     <h2 class="form__title" id="book-form-title">Tell us about your business</h2>
     <div class="form__grid">

@@ -13,6 +13,7 @@
    ===================================================================== */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { site, pricing, demos, industries, faqs, results } from './src/config.mjs';
 
@@ -246,6 +247,41 @@ const faqSchema = {
 };
 const ld = (...objs) => objs.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
 
+/* ---------- Security headers (as <meta>, since GitHub Pages can't set headers) ----------
+   Content Security Policy: only this site's files, Google Fonts, and the Vapi + Daily
+   servers the voice agent needs. Inline scripts are allowed by their exact SHA-256 hash
+   (recomputed every build), so an injected <script> can't run.
+   Daily's call software (used by Vapi) evaluates code at runtime by default, so
+   script-src needs 'unsafe-eval' and https://*.daily.co (see daily-js README, "avoidEval").
+   The site never inserts visitor-supplied HTML, which keeps that allowance low-risk. */
+const originOf = (u) => { try { return new URL(u).origin; } catch (e) { return ''; } };
+const DAILY = ['https://*.daily.co', 'https://*.dailywebrtc.com', 'https://*.dailywebrtc.net'];
+const DAILY_WS = ['wss://*.daily.co', 'wss://*.dailywebrtc.com', 'wss://*.dailywebrtc.net'];
+function withSecurityMeta(html) {
+  const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/(?:ld\+)?json")[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((m) => `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  const formOrigin = originOf(site.formEndpoint);
+  const embedOrigin = originOf(site.bookingEmbedUrl);
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' ${[...new Set(hashes)].join(' ')} ${DAILY.join(' ')} 'unsafe-eval' 'wasm-unsafe-eval'`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: blob:",
+    "media-src 'self' blob: mediastream:",
+    `connect-src 'self' https://api.vapi.ai https://*.vapi.ai wss://*.vapi.ai ${DAILY.join(' ')} ${DAILY_WS.join(' ')}${formOrigin ? ' ' + formOrigin : ''}`,
+    `worker-src 'self' blob: ${DAILY.join(' ')}`,
+    `frame-src ${embedOrigin || "'none'"}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    `form-action 'self'${formOrigin ? ' ' + formOrigin : ''}`,
+    'upgrade-insecure-requests',
+  ].join('; ');
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${csp}">\n<meta name="referrer" content="strict-origin-when-cross-origin">`;
+  if (!html.includes('<!--security-meta-->')) throw new Error('security meta placeholder missing');
+  return html.replace('<!--security-meta-->', meta);
+}
+
 /* ---------- Pages --------------------------------------------------- */
 const base = {
   site,
@@ -276,7 +312,7 @@ function page({ src, out, depth, title, description, path, extra = {}, schema = 
       }).replace(/</g, '\\u003c'),
     },
   };
-  const html = render(read(`src/pages/${src}`), ctx);
+  const html = withSecurityMeta(render(read(`src/pages/${src}`), ctx));
   const file = join(ROOT, out);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
