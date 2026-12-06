@@ -56,9 +56,9 @@
 
 <!-- Browser call with the Vapi voice agent (only active when site.vapi is configured) -->
 <script type="application/json" id="nm-voice">{{page.voiceJson}}</script>
-<aside class="voice" data-voice role="dialog" aria-label="Live call with Ava" hidden>
+<aside class="voice" data-voice role="dialog" aria-label="Live call with Kingsley" hidden>
   <p class="voice__eyebrow mono"><span class="live-dot" aria-hidden="true"></span><span data-voice-state>Connecting</span><span class="voice__timer" data-voice-timer></span></p>
-  <p class="voice__title">Talking to Ava</p>
+  <p class="voice__title">Talking with Kingsley</p>
   <div class="voice__wave" data-voice-wave aria-hidden="true"></div>
   <p class="voice__status" data-voice-status aria-live="polite">Allow microphone access to start talking.</p>
   <div class="voice__actions">
@@ -74,5 +74,5 @@
   <p class="mono nudge__eyebrow"><span class="live-dot" aria-hidden="true"></span>Line open now</p>
   <p class="nudge__title">Before you go: hear it in 60 seconds.</p>
   <p class="nudge__body">Call our demo line and try to stump it. No sign-up, no sales pitch.</p>
-  <a class="btn btn--primary btn--block" href="tel:{{site.demoPhone.tel}}" data-track="cta_call_demo" data-track-location="nudge">Call {{site.demoPhone.display}}</a>
+  <a class="btn btn--primary btn--block" href="tel:{{site.demoPhone.tel}}" data-voice-start data-track="voice_call_click" data-track-location="nudge"><svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg>Make a call</a>
 </aside>

@@ -863,7 +863,7 @@
       vapi = new Vapi(cfg.publicKey);
       vapi.on('call-start', () => {
         connected = true;
-        setState('live', 'You\u2019re live. Talk to Ava like a customer would.');
+        setState('live', 'You\u2019re live. Talk to Kingsley like a customer would.');
         resetTimer();
         timerEl.textContent = '0:00';
         clock = setInterval(() => { timerEl.textContent = mmss(++secs); }, 1000);
@@ -872,7 +872,7 @@
       vapi.on('call-end', () => {
         if (!active && !connected) return;
         track('voice_call_end', { label: String(secs) });
-        finish('Thanks for talking with Ava. Ready to set one up for your business? Book a free demo.');
+        finish('Thanks for talking with Kingsley. Ready to set one up for your business? Book a free demo.');
       });
       vapi.on('speech-start', () => panel.classList.add('is-speaking'));
       vapi.on('speech-end', () => { panel.classList.remove('is-speaking'); drawLevel(0); });
@@ -885,7 +885,7 @@
         try { vapi.stop(); } catch (err) { /* already stopped */ }
         finish(mic
           ? 'Your browser blocked the microphone. Allow it in the address bar and try again, or call the demo line.'
-          : 'Ava couldn\u2019t connect right now. Please try again, or call the demo line.', 'error');
+          : 'Kingsley couldn\u2019t connect right now. Please try again, or call the demo line.', 'error');
       };
       vapi.on('error', fail);
       vapi.on('call-start-failed', fail);
@@ -911,7 +911,7 @@
       } catch (e) {
         if (active) {
           track('voice_call_error', { label: String(e).slice(0, 80) });
-          finish('Ava couldn\u2019t connect right now. Please try again, or call the demo line.', 'error');
+          finish('Kingsley couldn\u2019t connect right now. Please try again, or call the demo line.', 'error');
         }
       }
     };
@@ -938,7 +938,7 @@
       vapi.setMuted(muted);
       muteBtn.setAttribute('aria-pressed', String(muted));
       muteBtn.textContent = muted ? 'Unmute' : 'Mute';
-      statusEl.textContent = muted ? 'You\u2019re muted. Ava can\u2019t hear you.' : 'You\u2019re live. Talk to Ava like a customer would.';
+      statusEl.textContent = muted ? 'You\u2019re muted. Kingsley can\u2019t hear you.' : 'You\u2019re live. Talk to Kingsley like a customer would.';
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) stop(); });
     window.addEventListener('pagehide', () => { if (active) { try { vapi && vapi.stop(); } catch (e) { /* ignore */ } } });
@@ -967,7 +967,7 @@
     const done = () => store.set('nm_nudge_done', '1');
     const hide = () => { el.hidden = true; done(); };
     $('[data-nudge-close]', el).addEventListener('click', hide);
-    $('a', el).addEventListener('click', done);
+    $('a', el).addEventListener('click', hide);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !el.hidden) hide(); });
     document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 0) show('exit_intent'); });
     onScroll(() => {
